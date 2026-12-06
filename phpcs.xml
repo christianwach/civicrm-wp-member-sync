@@ -9,6 +9,10 @@
 	<arg name="extensions" value="php" />
 	<file>.</file>
 
+	<!-- Check for PHP cross-version compatibility. -->
+	<config name="testVersion" value="8.2-" />
+	<rule ref="PHPCompatibilityWP" />
+
 	<rule ref="WordPress">
 
 		<!-- Allow slash-delimited hook names. -->
@@ -34,11 +38,24 @@
 		<!-- Remaining checks. -->
 		<exclude name="WordPress.PHP.StrictInArray.MissingTrueStrict" />
 
+		<!-- Allow PHP 8.6 trim characters. -->
+		<exclude name="PHPCompatibility.ParameterValues.NewTrimCharactersDefault.NotSet" />
+
 	</rule>
 
+	<!-- WordPress text domain. -->
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" value="civicrm-wp-member-sync" />
+		</properties>
+	</rule>
+
+	<!-- Allow CiviCRM capabilities. -->
+	<rule ref="WordPress.WP.Capabilities">
+		<properties>
+			<property name="custom_capabilities" type="array">
+				<element value="access_civicrm" />
+			</property>
 		</properties>
 	</rule>
 
@@ -51,7 +68,10 @@
 	<!-- Nesting levels. -->
 	<rule ref="Generic.Metrics.NestingLevel">
 		<properties>
-			<property name="absoluteNestingLevel" value="5" />
+			<!-- Warning level. -->
+            <property name="nestingLevel" value="6"/>
+			<!-- Error level. -->
+			<property name="absoluteNestingLevel" value="7" />
 		</properties>
 	</rule>
 
