@@ -827,11 +827,12 @@ class Civi_WP_Member_Sync_Users {
 			 * Fires after a User has been inserted and filters have been restored.
 			 *
 			 * @since 0.1
+			 * @deprecated 0.7.2 Use the {@see 'civi_wp_member_sync_post_insert_user'} action instead.
 			 *
 			 * @param array $civi_contact The CiviCRM Contact data.
 			 * @param int   $user_id The numeric ID of the WordPress User.
 			 */
-			do_action( 'civi_wp_member_sync_after_insert_user', $civi_contact, $user_id );
+			do_action_deprecated( 'civi_wp_member_sync_after_insert_user', [ $civi_contact, $user_id ], '0.4.4', 'civi_wp_member_sync_post_insert_user' );
 
 			// It is a new User.
 			$new_user = true;
