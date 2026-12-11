@@ -1355,6 +1355,35 @@ class Civi_WP_Member_Sync_Members {
 	}
 
 	/**
+	 * Gets the title of a CiviCRM Membership Type by ID.
+	 *
+	 * @since 0.7.2
+	 *
+	 * @param int $type_id The numeric ID of the Membership Type.
+	 * @return string|bool $title The back-end title of the Membership Type, or false on failure.
+	 */
+	public function membership_title_backend_get_by_id( $type_id = 0 ) {
+
+		// Sanity checks.
+		if ( empty( $type_id ) || ! is_numeric( $type_id ) ) {
+			return false;
+		}
+
+		// Get Membership Type titles.
+		$membership_titles = $this->titles_get_all();
+		if ( empty( $membership_titles ) ) {
+			return false;
+		}
+
+		// Extract title if present.
+		$title = $membership_titles[ $type_id ] ?? '';
+
+		// --<
+		return $title;
+
+	}
+
+	/**
 	 * Filters the Memberships to return only those for which a rule exists.
 	 *
 	 * @since 0.3.7
@@ -1564,6 +1593,58 @@ class Civi_WP_Member_Sync_Members {
 
 		// --<
 		return $this->membership_types;
+
+	}
+
+	/**
+	 * Gets all the Membership Type titles keyed by ID.
+	 *
+	 * @since 0.7.2
+	 *
+	 * @return array $$membership_titles An array of Membership Type back-end titles keyed by ID.
+	 */
+	public function titles_get_all() {
+
+		// Use a pseudo-cache.
+		static $membership_titles;
+		if ( isset( $membership_titles ) ) {
+			return $membership_titles;
+		}
+
+		// Return empty array if no CiviCRM.
+		if ( ! civi_wp()->initialize() ) {
+			return [];
+		}
+
+		try {
+
+			// Call the API.
+			$result = \Civi\Api4\MembershipType::get( false )
+				->addSelect( 'id', 'title' )
+				->execute();
+
+		} catch ( CRM_Core_Exception $e ) {
+			$log = [
+				'method'    => __METHOD__,
+				'error'     => $e->getMessage(),
+				'backtrace' => $e->getTraceAsString(),
+			];
+			$this->plugin->log_error( $log );
+			return [];
+		}
+
+		// Return empty array if no result.
+		if ( 0 === $result->count() ) {
+			return [];
+		}
+
+		// Build the return array.
+		foreach ( $result as $value ) {
+			$membership_titles[ (int) $value['id'] ] = $value['title'];
+		}
+
+		// --<
+		return $membership_titles;
 
 	}
 

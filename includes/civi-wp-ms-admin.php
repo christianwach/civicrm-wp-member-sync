@@ -1091,7 +1091,7 @@ class Civi_WP_Member_Sync_Admin {
 		$data = ( isset( $all_data[ $method ] ) ) ? $all_data[ $method ] : [];
 
 		// Get all Membership Types.
-		$membership_types = $this->plugin->members->types_get_all();
+		$membership_types = $this->plugin->members->titles_get_all();
 
 		// Assume we don't have all types.
 		$have_all_types = false;
@@ -1199,7 +1199,7 @@ class Civi_WP_Member_Sync_Admin {
 		$urls = $this->page_get_urls();
 
 		// Get all Membership Types.
-		$membership_types = $this->plugin->members->types_get_all();
+		$membership_types = $this->plugin->members->titles_get_all();
 
 		// Get all Membership Status rules.
 		$status_rules = $this->plugin->members->status_rules_get_all();
@@ -1267,7 +1267,7 @@ class Civi_WP_Member_Sync_Admin {
 		$urls = $this->page_get_urls();
 
 		// Get all Membership Types.
-		$membership_types = $this->plugin->members->types_get_all();
+		$membership_types = $this->plugin->members->titles_get_all();
 
 		// Get all Membership Status rules.
 		$status_rules = $this->plugin->members->status_rules_get_all();
@@ -2799,7 +2799,7 @@ class Civi_WP_Member_Sync_Admin {
 				'username'           => $user->user_login,
 				'membership_type_id' => $membership_type_id,
 				'status_id'          => $status_id,
-				'membership_name'    => $this->plugin->members->membership_name_get_by_id( $membership_type_id ),
+				'membership_name'    => $this->plugin->members->membership_title_backend_get_by_id( $membership_type_id ),
 				'membership_status'  => $this->plugin->members->status_name_get_by_id( $status_id ),
 				'flag'               => $flag,
 				'association_rule'   => $association_rule,
@@ -2936,7 +2936,7 @@ class Civi_WP_Member_Sync_Admin {
 				'username'           => $user->user_login,
 				'membership_type_id' => $membership_type_id,
 				'status_id'          => $status_id,
-				'membership_name'    => $this->plugin->members->membership_name_get_by_id( $membership_type_id ),
+				'membership_name'    => $this->plugin->members->membership_title_backend_get_by_id( $membership_type_id ),
 				'membership_status'  => $this->plugin->members->status_name_get_by_id( $status_id ),
 				'flag'               => $flag,
 				'association_rule'   => $association_rule,

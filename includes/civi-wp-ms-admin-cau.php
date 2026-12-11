@@ -511,7 +511,7 @@ class Civi_WP_Member_Sync_Admin_CAU {
 		foreach ( $memberships as $membership ) {
 
 			// Get Membership name.
-			$name = $this->plugin->members->membership_name_get_by_id( $membership['membership_type_id'] );
+			$name = $this->plugin->members->membership_title_backend_get_by_id( $membership['membership_type_id'] );
 
 			// Add our param and remove pagination.
 			$url = add_query_arg( [ 'cwms_type_id' => $membership['membership_type_id'] ] );

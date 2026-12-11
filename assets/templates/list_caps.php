@@ -146,7 +146,7 @@ defined( 'ABSPATH' ) || exit;
 				<tr>
 					<td class="comment column-comment has-row-actions column-primary">
 						<strong>
-							<a href="<?php echo $edit_url; /* phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped */ ?>"><?php echo esc_html( $this->plugin->members->membership_name_get_by_id( $key ) ); ?></a>
+							<a href="<?php echo $edit_url; /* phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped */ ?>"><?php echo esc_html( $this->plugin->members->membership_title_backend_get_by_id( $key ) ); ?></a>
 						</strong>
 						<div class="row-actions">
 							<span class="edit"><a href="<?php echo $edit_url; /* phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped */ ?>"><?php esc_html_e( 'Edit', 'civicrm-wp-member-sync' ); ?></a> | </span>
