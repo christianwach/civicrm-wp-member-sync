@@ -109,6 +109,9 @@ class Civi_WP_Member_Sync_Members {
 		if ( 1 === $civicrm ) {
 
 			// Intercept before a CiviCRM Membership update.
+			add_action( 'civicrm_preProcess', [ $this, 'membership_preprocess' ], 10, 4 );
+
+			// Intercept before a CiviCRM Membership update.
 			add_action( 'civicrm_pre', [ $this, 'membership_pre_update' ], 10, 4 );
 
 			// Intercept a CiviCRM Membership update.
@@ -130,6 +133,51 @@ class Civi_WP_Member_Sync_Members {
 	}
 
 	// -----------------------------------------------------------------------------------
+
+	/**
+	 * Checks if the Form contains the 'cms_user' param.
+	 *
+	 * This param is present when "Create an account?" is used in a CiviCRM Contribution
+	 * Page and the desired username has been submitted, but prior to action being taken
+	 * on the `civicrm_postProcess` hook.
+	 *
+	 * This method stores the username for use when the Membership is created.
+	 *
+	 * @since 0.7.1
+	 *
+	 * @param string $form_name The name of the Form.
+	 * @param string $form The Form object.
+	 */
+	public function membership_preprocess( $form_name, &$form ) {
+
+		// Bail if not a Contribution Confirmation Form.
+		if ( 'CRM_Contribute_Form_Contribution_Confirm' !== $form_name ) {
+			return;
+		}
+
+		// Bail if no username.
+		$username = $form->getSubmittedValue( 'cms_name' );
+		if ( empty( $username ) ) {
+			return;
+		}
+
+		// Filter the username.
+		add_filter(
+			'civi_wp_member_sync_new_username',
+			function ( $user_name ) use ( $username ) {
+
+				// Pass through when empty.
+				if ( empty( $username ) ) {
+					return $user_name;
+				}
+
+				// Use the requested username.
+				return sanitize_user( $username );
+
+			}
+		);
+
+	}
 
 	/**
 	 * AJAX callback that calls Membership sync.
