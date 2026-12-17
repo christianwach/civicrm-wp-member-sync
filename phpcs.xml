@@ -46,7 +46,9 @@
 	<!-- WordPress text domain. -->
 	<rule ref="WordPress.WP.I18n">
 		<properties>
-			<property name="text_domain" value="civicrm-wp-member-sync" />
+			<property name="text_domain" type="array">
+				<element value="civicrm-wp-member-sync" />
+			</property>
 		</properties>
 	</rule>
 
